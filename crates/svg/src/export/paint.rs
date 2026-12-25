@@ -7,15 +7,12 @@ use super::{
 };
 
 /// Image `b` as SVG viewers show it: PNG, JPEG, GIF, WebP and SVG as they are, but a photo without
-/// what its camera wrote beside the picture ([`vectorcraft_doc::photo::web_picture_only`]); other
-/// formats (a CMYK TIFF) as PNG.
-fn web_image(b: &ImageBlob) -> std::borrow::Cow<'_, ImageBlob> {
+/// what its camera wrote beside the picture ([`ImageBlob::without_data`]); other formats (a CMYK
+/// TIFF) as PNG. `None` when its pixels can't be read.
+fn web_image(b: &ImageBlob) -> Option<std::borrow::Cow<'_, ImageBlob>> {
     use std::borrow::Cow;
     if matches!(b.mime.as_str(), "image/png" | "image/jpeg" | "image/jpg" | "image/gif" | "image/webp" | "image/svg+xml") {
-        return match vectorcraft_doc::photo::web_picture_only(&b.bytes, &b.mime) {
-            Cow::Owned(bytes) if bytes != *b.bytes => Cow::Owned(ImageBlob::new(b.mime.as_str(), bytes)),
-            _ => Cow::Borrowed(b),
-        };
+        return b.without_data();
     }
     let png = craft_image_codecs::decode(&b.bytes).ok().and_then(|img| {
         let raw = craft_image_codecs::Image::from_raw(
@@ -28,7 +25,7 @@ fn web_image(b: &ImageBlob) -> std::borrow::Cow<'_, ImageBlob> {
         .ok()?;
         craft_image_codecs::encode(&raw, craft_image_codecs::Format::Png, &craft_image_codecs::EncodeOptions::default()).ok()
     });
-    png.map_or(Cow::Borrowed(b), |png| Cow::Owned(ImageBlob::png(png)))
+    png.map(|png| Cow::Owned(ImageBlob::png(png)))
 }
 
 /// The usual file extension of an image MIME type.
@@ -192,7 +189,13 @@ impl Writer<'_> {
         let (doc, link) = (self.doc, self.opts.images == ImageMode::Link);
         match (im.link.as_ref().filter(|_| link), doc.image_blob(im)) {
             (Some(l), _) => Some(l.path.clone()),
-            (None, Some(b)) if !b.bytes.is_empty() => Some(self.blob_href(&web_image(b))),
+            (None, Some(b)) if !b.bytes.is_empty() => {
+                let Some(shown) = web_image(b) else {
+                    self.warn(UNDECODED);
+                    return None;
+                };
+                Some(self.blob_href(&shown))
+            }
             _ => im.link.as_ref().map(|l| l.path.clone()),
         }
     }

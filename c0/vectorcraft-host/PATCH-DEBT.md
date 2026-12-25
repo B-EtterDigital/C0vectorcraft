@@ -15,9 +15,16 @@ formatting lines, not just net growth. New files are excluded by `--diff-filter=
 | `crates/doc/Cargo.toml` | 3 | wasm-only js-sys dependency | Browser UTC clock for export metadata | yes, as is |
 | `crates/doc/src/lib.rs` | 1 | Declare `photo` | Shared by the PDF and SVG writers | Yes, as is (a fault of upstream, not a host need) |
 | `crates/doc/src/metadata.rs` | 3 | Finite, bounded browser Unix time and corrected comment | Wasm exports previously omitted dates | yes, as is |
+| `crates/engine/src/cmd/fileio.rs` | 2 | Declare `tests_photo_data` | Holds the four kinds of file to it | Yes, as is (a fault of upstream, not a host need) |
+| `crates/engine/src/cmd/fileio/access.rs` | 7 | `for_others`: the editable copy's document, with clean photos | A PDF, AI, EPS or SVG that can be edited again carries the drawing a second time, with the photo's place in it | Yes, as is (a fault of upstream, not a host need) |
+| `crates/engine/src/cmd/fileio/eps.rs` | 2 | The copy is `for_others` (2 replaced) | Same | Yes, as is (a fault of upstream, not a host need) |
+| `crates/engine/src/cmd/fileio/native.rs` | 2 | Same, for AI (2 replaced) | Same | Yes, as is (a fault of upstream, not a host need) |
+| `crates/engine/src/cmd/fileio/pdf.rs` | 1 | Same (1 replaced) | Same | Yes, as is (a fault of upstream, not a host need) |
+| `crates/engine/src/cmd/fileio/svg.rs` | 3 | Same (2 replaced) | Same | Yes, as is (a fault of upstream, not a host need) |
 | `crates/pdf/src/export/images.rs` | 3 | A JPEG goes in through `photo::jpeg_picture_only` (2 replaced) | Placed photos carried their place, names and small picture into the PDF | Yes, as is (a fault of upstream, not a host need) |
 | `crates/pdf/src/images.rs` | 6 | Same for `jpeg_data` (3 replaced) | Same | Yes, as is (a fault of upstream, not a host need) |
-| `crates/svg/src/export/paint.rs` | 7 | Embedded JPEG, PNG and WebP pass `photo::web_picture_only`, which keeps the orientation (3 replaced) | Same, in SVG | Yes, as is (a fault of upstream, not a host need) |
+| `crates/svg/src/export/paint.rs` | 13 | Embedded pictures pass `ImageBlob::without_data`; one that cannot be read is left out with a warning (6 replaced) | Same, in SVG | Yes, as is (a fault of upstream, not a host need) |
+| `crates/svg/tests/it/colorized_images.rs` | 2 | Unknown bytes are left out and said, no longer written as a picture nobody can show (2 replaced) | Follows `paint.rs` | Yes, as is (a fault of upstream, not a host need) |
 | `crates/ui-egui/src/app.rs` | 5 | Host state in `new`; host tick after `drain_control`; App bar switch | Moved from lib.rs by upstream 54c4f826 (`App::new`, `tick_frame`, `frame` bars) | no, host seams |
 | `crates/ui-egui/src/app/commands.rs` | 1 | Host `allow` check first in `run_now` | Moved from lib.rs by upstream 54c4f826; refused commands never run from any route | no, host seam |
 | `crates/ui-egui/src/canvas/home.rs` | 3 | Guard Home's Community heading | Moved from canvas.rs by upstream 54c4f826; no empty promotional section when links are hidden | no, host switch |
@@ -38,9 +45,9 @@ formatting lines, not just net growth. New files are excluded by `--diff-filter=
 | `crates/ui-egui/src/prefs_dialog.rs` | 1 | Remember native canvas-colour preference in the host adapter | Host palette reapplication must not erase a saved custom canvas colour | no, host seam |
 | `crates/ui-egui/src/theme.rs` | 3 | Module, token-read overlay, visuals overlay | Survive theme reapplication and colour egui widgets consistently | no, host seams |
 
-Total: 128 added lines in 54 modified upstream files.
+Total: 153 added lines in 61 modified upstream files.
 
-Ratchet: 128 (2026-12-25: +75, of them 52 translations: a photo in an exported file brings none of its data, and the three save windows say when a masked photo goes in whole; 53 before)
+Ratchet: 153 (2026-12-25: +100, of them 52 translations: a photo in an exported file brings none of its data, also in the copy the file carries to be edited again, and the three save windows say when a masked photo goes in whole; 53 before)
 
 Measurement uses exactly (`main` is upstream; `c0/main` is this branch):
 
@@ -61,7 +68,7 @@ git diff --numstat --diff-filter=M main c0/main -- . ':!c0'
 
 ## New files: no upstream patch debt
 
-- `crates/doc/src/photo.rs` and `crates/ui-egui/src/c0_masked_photos.rs`.
+- `crates/doc/src/photo.rs`, `crates/engine/src/cmd/fileio/tests_photo_data.rs` and `crates/ui-egui/src/c0_masked_photos.rs`.
 - `c0/vectorcraft-host/`: page, Trunk config, build/verification scripts and delivery docs.
 - `apps/vectorcraft-web/src/page_control.rs`, `page_control/{bridge,files}.rs`: parser,
   existing-API wrapper, unpainted runner pass and bounded cancellable chooser.

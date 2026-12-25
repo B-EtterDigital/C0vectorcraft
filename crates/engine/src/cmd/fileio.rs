@@ -183,6 +183,8 @@ mod tests_pdfedit;
 #[cfg(test)]
 mod tests_pdffidelity;
 #[cfg(test)]
+mod tests_photo_data;
+#[cfg(test)]
 mod tests_pdfimport;
 #[cfg(test)]
 mod tests_svg;

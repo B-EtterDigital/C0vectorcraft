@@ -195,14 +195,14 @@ fn uncolorized_and_color_image_controls_keep_original_paths() {
     assert_eq!(export_full(&d, &ExportOptions { artboard: Some(0), ..Default::default() }, None).svg, before);
     // Pixels that aren't grayscale (an embedded SVG, unknown bytes) keep the uncolorized path.
     let svg_source = br#"<svg xmlns="http://www.w3.org/2000/svg" width="2" height="1"><rect width="2" height="1" fill="blue"/></svg>"#.to_vec();
-    for (bytes, mime) in [(svg_source, "image/svg+xml"), (vec![1, 2, 3], "image/tiff")] {
+    for (bytes, mime, drawn) in [(svg_source, "image/svg+xml", true), (vec![1, 2, 3], "image/tiff", false)] {
         let mut d = document(bytes, None);
         d.images.get_mut("source").unwrap().mime = mime.into();
         let before = export_full(&d, &ExportOptions { artboard: Some(0), ..Default::default() }, None);
         let id = d.layers[0].children().unwrap()[0].id;
         d.node_mut(id).unwrap().extras_mut().colorize = Some(Box::new(Paint::solid(Color::rgb8(255, 0, 0))));
         let after = export_full(&d, &ExportOptions { artboard: Some(0), ..Default::default() }, None);
-        assert!(after.svg.contains("<image"), "{mime}");
+        assert_eq!((after.svg.contains("<image"), after.warnings.is_empty()), (drawn, drawn), "{mime}");
         assert_eq!((after.svg, after.warnings), (before.svg, before.warnings), "{mime}");
     }
 

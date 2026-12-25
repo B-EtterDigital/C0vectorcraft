@@ -261,6 +261,13 @@ pub(crate) fn with_readable_settings_folder(doc: &vectorcraft_doc::Document) -> 
     std::borrow::Cow::Owned(kept)
 }
 
+/// `doc` as a file others get carries it, to be edited again: as [`with_readable_settings_folder`],
+/// and its photos without the place, the names and the small picture a camera writes beside them
+/// ([`vectorcraft_doc::photo::with_pictures_only`]). The open document and its own file keep them.
+pub(crate) fn for_others(doc: &vectorcraft_doc::Document) -> std::borrow::Cow<'_, vectorcraft_doc::Document> {
+    vectorcraft_doc::photo::with_pictures_only(with_readable_settings_folder(doc))
+}
+
 /// `path` checked for writing against the automation roots in force.
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) fn may_write(path: &str) -> Result<()> {

@@ -310,8 +310,8 @@ pub(super) fn ai_native(cmd: &str, doc: &Document, so: &SaveOptions) -> Result<V
     } else {
         Cow::Borrowed(doc)
     };
-    // Without an Export for Screens folder outside the read roots.
-    let native = super::access::with_readable_settings_folder(&native);
+    // Without an Export for Screens folder outside the read roots and what photos' cameras wrote.
+    let native = super::access::for_others(&native);
     vectorcraft_format::save_with(&native, so).map_err(|e| bad(cmd, e.to_string()))
 }
 
