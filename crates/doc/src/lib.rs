@@ -57,6 +57,7 @@ pub mod orient;
 pub mod overprint;
 pub mod pattern;
 pub mod perspective;
+pub mod photo;
 mod pixels;
 pub use pixels::{GraySource, MAX_RASTER_ALLOC, PixelPick, header_size};
 pub mod placed_document;

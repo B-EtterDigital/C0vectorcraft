@@ -8633,3 +8633,5 @@ breakText	Glyphs	Γλύφοι
 	Round Flow	Στρογγυλή ροή
 	Chisel Flow	Λοξή ροή
 @msg	text.{key} `{v}`: use "{_1}" or "{_2}"	text.{key} `{v}`: χρησιμοποιήστε "{_1}" ή "{_2}"
+	A photo behind a mask goes into the file whole. Flatten it first if the hidden part is private.	Μια φωτογραφία πίσω από μάσκα μπαίνει ολόκληρη στο αρχείο. Ισοπεδώστε την πρώτα αν το κρυμμένο μέρος είναι ιδιωτικό.
+	Flatten the photo	Ισοπέδωση της φωτογραφίας

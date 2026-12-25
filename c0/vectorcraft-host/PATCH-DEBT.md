@@ -13,7 +13,11 @@ formatting lines, not just net growth. New files are excluded by `--diff-filter=
 | `apps/vectorcraft-web/src/main.rs` | 2 | Feature-gated page_control module | Keep upstream browser build unchanged without the feature | no, host seam |
 | `apps/vectorcraft-web/src/web.rs` | 4 | Retain runner; attach wrapper after app construction | Wrap the existing browser API and lend an unpainted pass | no, host seam |
 | `crates/doc/Cargo.toml` | 3 | wasm-only js-sys dependency | Browser UTC clock for export metadata | yes, as is |
+| `crates/doc/src/lib.rs` | 1 | Declare `photo` | Shared by the PDF and SVG writers | Yes, as is (a fault of upstream, not a host need) |
 | `crates/doc/src/metadata.rs` | 3 | Finite, bounded browser Unix time and corrected comment | Wasm exports previously omitted dates | yes, as is |
+| `crates/pdf/src/export/images.rs` | 3 | A JPEG goes in through `photo::jpeg_picture_only` (2 replaced) | Placed photos carried their place, names and small picture into the PDF | Yes, as is (a fault of upstream, not a host need) |
+| `crates/pdf/src/images.rs` | 6 | Same for `jpeg_data` (3 replaced) | Same | Yes, as is (a fault of upstream, not a host need) |
+| `crates/svg/src/export/paint.rs` | 7 | Embedded JPEG, PNG and WebP pass `photo::web_picture_only`, which keeps the orientation (3 replaced) | Same, in SVG | Yes, as is (a fault of upstream, not a host need) |
 | `crates/ui-egui/src/app.rs` | 5 | Host state in `new`; host tick after `drain_control`; App bar switch | Moved from lib.rs by upstream 54c4f826 (`App::new`, `tick_frame`, `frame` bars) | no, host seams |
 | `crates/ui-egui/src/app/commands.rs` | 1 | Host `allow` check first in `run_now` | Moved from lib.rs by upstream 54c4f826; refused commands never run from any route | no, host seam |
 | `crates/ui-egui/src/canvas/home.rs` | 3 | Guard Home's Community heading | Moved from canvas.rs by upstream 54c4f826; no empty promotional section when links are hidden | no, host switch |
@@ -22,17 +26,21 @@ formatting lines, not just net growth. New files are excluded by `--diff-filter=
 | `crates/ui-egui/src/control.rs` | 2 | Single c0. dispatch arm and descriptor filter | Share the control queue; hidden promotions do not leak into host command palettes | no, host seams |
 | `crates/ui-egui/src/credits.rs` | 3 | Render contributor names without profile links | Keep credits while suppressing GitHub navigation | no, host switch |
 | `crates/ui-egui/src/dialogs/about.rs` | 5 | Non-promotional attribution text | Retain app, authors and licence while hiding ArtCraft promotion | no, host switch |
+| `crates/ui-egui/src/dialogs/save_options.rs` | 3 | The masked-photo line for .ai and .ait | A photo behind a mask goes into the file whole; the person is told and can flatten it | Not yet |
+| `crates/ui-egui/src/dialogs/save_pdf.rs` | 1 | The masked-photo line | Same | Not yet |
+| `crates/ui-egui/src/i18n/*.tsv` (26 files) | 52 | The line and its button in 26 languages | Same | Not yet |
+| `crates/ui-egui/src/dialogs/svg_options.rs` | 1 | The masked-photo line | Same | Not yet |
 | `crates/ui-egui/src/i18n/tests.rs` | 1 | Skip `c0_*` files in the status-message scan | Host control replies are English protocol data like control.rs, not status-bar text | no, host seam |
-| `crates/ui-egui/src/lib.rs` | 2 | Host module declaration and `VectorcraftApp.c0` field | Host state lives on the app; the module is declared at the crate root | no, host seams |
+| `crates/ui-egui/src/lib.rs` | 3 | Host module declarations (`c0_host`, `c0_masked_photos`) and `VectorcraftApp.c0` field | Host state lives on the app; the module is declared at the crate root | no, host seams |
 | `crates/ui-egui/src/menus/bar.rs` | 1 | Home predicate honours the host start-screen switch | Moved from menus.rs by upstream 54c4f826; Home lit only when the Home screen is allowed | no, host switch |
 | `crates/ui-egui/src/menus/state.rs` | 3 | Filter hidden commands in `shown_state` | Moved from menus.rs by upstream 54c4f826; native/in-window menus obey session switches | no, host switch |
 | `crates/ui-egui/src/palette.rs` | 1 | Host-aware palette match | Promotional commands also disappear from search | no, host switch |
 | `crates/ui-egui/src/prefs_dialog.rs` | 1 | Remember native canvas-colour preference in the host adapter | Host palette reapplication must not erase a saved custom canvas colour | no, host seam |
 | `crates/ui-egui/src/theme.rs` | 3 | Module, token-read overlay, visuals overlay | Survive theme reapplication and colour egui widgets consistently | no, host seams |
 
-Total: 53 added lines in 21 modified upstream files.
+Total: 128 added lines in 54 modified upstream files.
 
-Ratchet: 53
+Ratchet: 128 (2026-12-25: +75, of them 52 translations: a photo in an exported file brings none of its data, and the three save windows say when a masked photo goes in whole; 53 before)
 
 Measurement uses exactly (`main` is upstream; `c0/main` is this branch):
 
@@ -53,6 +61,7 @@ git diff --numstat --diff-filter=M main c0/main -- . ':!c0'
 
 ## New files: no upstream patch debt
 
+- `crates/doc/src/photo.rs` and `crates/ui-egui/src/c0_masked_photos.rs`.
 - `c0/vectorcraft-host/`: page, Trunk config, build/verification scripts and delivery docs.
 - `apps/vectorcraft-web/src/page_control.rs`, `page_control/{bridge,files}.rs`: parser,
   existing-API wrapper, unpainted runner pass and bounded cancellable chooser.

@@ -10489,3 +10489,5 @@ breakText	Glyphs	Glyphs
 @msg	Other blanks not shown: {count}	Andere uitslagen niet getoond: {count}
 @msg	A joint does not close by {gap} pt.	Een naad sluit {gap} pt niet.
 @msg	Two panels pass through each other.	Twee panelen gaan door elkaar heen.
+	A photo behind a mask goes into the file whole. Flatten it first if the hidden part is private.	Een foto achter een masker komt helemaal in het bestand. Voeg hem eerst samen als het verborgen deel privé is.
+	Flatten the photo	Foto samenvoegen

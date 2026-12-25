@@ -8716,3 +8716,5 @@ breakText	Glyphs	Merkit
 	Round Flow	Pyöreä veto
 	Chisel Flow	Viisto veto
 @msg	text.{key} `{v}`: use "{_1}" or "{_2}"	text.{key} `{v}`: käytä arvoa "{_1}" tai "{_2}"
+	A photo behind a mask goes into the file whole. Flatten it first if the hidden part is private.	Maskin takana oleva kuva tallentuu tiedostoon kokonaan. Tasoita se ensin, jos piilotettu osa on yksityinen.
+	Flatten the photo	Tasoita kuva

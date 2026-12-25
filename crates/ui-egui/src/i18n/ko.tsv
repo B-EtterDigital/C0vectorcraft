@@ -10061,3 +10061,5 @@ breakText	Glyphs	글리프
 @msg	Other blanks not shown: {count}	표시되지 않은 다른 전개도: {count}
 @msg	A joint does not close by {gap} pt.	이음매가 {gap} pt만큼 닫히지 않습니다.
 @msg	Two panels pass through each other.	두 패널이 서로 관통합니다.
+	A photo behind a mask goes into the file whole. Flatten it first if the hidden part is private.	마스크 뒤의 사진은 전체가 파일에 들어갑니다. 가려진 부분이 사적인 내용이면 먼저 병합하세요.
+	Flatten the photo	사진 병합

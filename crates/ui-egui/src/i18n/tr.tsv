@@ -10410,3 +10410,5 @@ breakText	Glyphs	Glifler
 @msg	Other blanks not shown: {count}	Gösterilmeyen diğer açınımlar: {count}
 @msg	A joint does not close by {gap} pt.	Bir birleşim {gap} pt kadar kapanmıyor.
 @msg	Two panels pass through each other.	İki panel birbirinin içinden geçiyor.
+	A photo behind a mask goes into the file whole. Flatten it first if the hidden part is private.	Maskenin arkasındaki fotoğraf dosyaya bütünüyle girer. Gizli kısım özelse önce düzleştirin.
+	Flatten the photo	Fotoğrafı düzleştir

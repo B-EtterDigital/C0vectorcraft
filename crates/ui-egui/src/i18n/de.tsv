@@ -10065,3 +10065,5 @@ breakText	Glyphs	Glyphen
 @msg	Other blanks not shown: {count}	Weitere Zuschnitte nicht angezeigt: {count}
 @msg	A joint does not close by {gap} pt.	Eine Verbindung schließt um {gap} pt nicht.
 @msg	Two panels pass through each other.	Zwei Felder durchdringen einander.
+	A photo behind a mask goes into the file whole. Flatten it first if the hidden part is private.	Ein Foto hinter einer Maske kommt ganz in die Datei. Reduziere es zuerst, wenn der verdeckte Teil privat ist.
+	Flatten the photo	Foto reduzieren

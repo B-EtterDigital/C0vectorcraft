@@ -194,6 +194,7 @@ fn check(ui: &mut egui::Ui, d: &mut Dialog, key: &str, label: &str, enabled: boo
 }
 
 fn body(app: &mut VectorcraftApp, ui: &mut egui::Ui, d: &mut Dialog) -> bool {
+    crate::c0_masked_photos::note(app, ui);
     option_fields(ui, d, false);
     // Export Selection writes the selection's crop, without artboards to choose.
     if Mode::of(d) == Mode::Export {

@@ -238,6 +238,9 @@ fn template_labels() -> &'static [&'static str] {
 fn body(app: &mut VectorcraftApp, ui: &mut egui::Ui, d: &mut Dialog) -> bool {
     let t = Tokens::get(ui.ctx());
     let Some(f) = fileio::format(&d.str("format")) else { return false };
+    if matches!(f.id, "ai" | "ait") {
+        crate::c0_masked_photos::note(app, ui);
+    }
     let mut switch = None;
     egui::Grid::new("save-options").num_columns(2).spacing([12.0, 8.0]).show(ui, |ui| {
         if d.bool("__pick") {

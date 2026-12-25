@@ -7700,3 +7700,5 @@ breakText	Glyphs	Глифи
 	Pulse Stroke	Пулсиращ щрих
 	Round Flow	Кръгъл поток
 	Chisel Flow	Скосен поток
+	A photo behind a mask goes into the file whole. Flatten it first if the hidden part is private.	Снимка зад маска влиза във файла цялата. Слейте я първо, ако скритата част е лична.
+	Flatten the photo	Сливане на снимката

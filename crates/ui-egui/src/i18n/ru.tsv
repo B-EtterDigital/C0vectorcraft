@@ -10540,3 +10540,5 @@ shape	Open	Открытый
 	Pulse Stroke	Пульсирующий штрих
 	Round Flow	Круглый поток
 	Chisel Flow	Косой поток
+	A photo behind a mask goes into the file whole. Flatten it first if the hidden part is private.	Фото под маской попадает в файл целиком. Если скрытая часть личная, сначала сведите его.
+	Flatten the photo	Свести фото

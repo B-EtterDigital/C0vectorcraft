@@ -6,12 +6,16 @@ use super::{
     fmt_num, stroke, xml_escape,
 };
 
-/// Image `b` as SVG viewers show it: PNG, JPEG, GIF, WebP and SVG as they are, other formats (a
-/// CMYK TIFF) as PNG.
+/// Image `b` as SVG viewers show it: PNG, JPEG, GIF, WebP and SVG as they are, but a photo without
+/// what its camera wrote beside the picture ([`vectorcraft_doc::photo::web_picture_only`]); other
+/// formats (a CMYK TIFF) as PNG.
 fn web_image(b: &ImageBlob) -> std::borrow::Cow<'_, ImageBlob> {
     use std::borrow::Cow;
     if matches!(b.mime.as_str(), "image/png" | "image/jpeg" | "image/jpg" | "image/gif" | "image/webp" | "image/svg+xml") {
-        return Cow::Borrowed(b);
+        return match vectorcraft_doc::photo::web_picture_only(&b.bytes, &b.mime) {
+            Cow::Owned(bytes) if bytes != *b.bytes => Cow::Owned(ImageBlob::new(b.mime.as_str(), bytes)),
+            _ => Cow::Borrowed(b),
+        };
     }
     let png = craft_image_codecs::decode(&b.bytes).ok().and_then(|img| {
         let raw = craft_image_codecs::Image::from_raw(

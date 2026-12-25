@@ -8659,3 +8659,5 @@ breakText	Glyphs	Glifs
 	Round Flow	Flux rodó
 	Chisel Flow	Flux bisellat
 @msg	text.{key} `{v}`: use "{_1}" or "{_2}"	text.{key} `{v}`: utilitzeu "{_1}" o "{_2}"
+	A photo behind a mask goes into the file whole. Flatten it first if the hidden part is private.	Una foto darrere d’una màscara es desa sencera al fitxer. Acobleu-la abans si la part amagada és privada.
+	Flatten the photo	Acobla la foto

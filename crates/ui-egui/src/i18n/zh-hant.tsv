@@ -10115,3 +10115,5 @@ breakText	Glyphs	字符
 	Pulse Stroke	脈動筆觸
 	Round Flow	圓頭流線
 	Chisel Flow	斜頭流線
+	A photo behind a mask goes into the file whole. Flatten it first if the hidden part is private.	遮罩後面的照片會完整存入檔案。如果被遮住的部分是私人內容，請先平面化。
+	Flatten the photo	平面化照片

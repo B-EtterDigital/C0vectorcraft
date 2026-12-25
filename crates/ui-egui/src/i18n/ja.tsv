@@ -10162,3 +10162,5 @@ breakText	Glyphs	字形
 @msg	Other blanks not shown: {count}	表示されていない他の展開図: {count}
 @msg	A joint does not close by {gap} pt.	継ぎ目が {gap} pt 閉じていません。
 @msg	Two panels pass through each other.	2 つのパネルが互いを貫通しています。
+	A photo behind a mask goes into the file whole. Flatten it first if the hidden part is private.	マスクの後ろの写真は、ファイルに全体が保存されます。隠れた部分を見られたくない場合は、先に写真を統合してください。
+	Flatten the photo	写真を統合

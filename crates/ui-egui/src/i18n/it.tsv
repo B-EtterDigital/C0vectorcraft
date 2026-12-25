@@ -10098,3 +10098,5 @@ breakText	Glyphs	Glifi
 @msg	Other blanks not shown: {count}	Altri fustellati non mostrati: {count}
 @msg	A joint does not close by {gap} pt.	Una giunzione non si chiude di {gap} pt.
 @msg	Two panels pass through each other.	Due pannelli si attraversano.
+	A photo behind a mask goes into the file whole. Flatten it first if the hidden part is private.	Una foto dietro una maschera finisce intera nel file. Uniscila prima, se la parte nascosta è privata.
+	Flatten the photo	Unisci la foto

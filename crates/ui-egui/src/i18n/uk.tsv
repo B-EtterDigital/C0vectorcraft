@@ -10074,3 +10074,5 @@ breakText	Glyphs	Гліфи
 @msg	Other blanks not shown: {count}	Інші розгортки не показано: {count}
 @msg	A joint does not close by {gap} pt.	Стик не змикається на {gap} pt.
 @msg	Two panels pass through each other.	Дві панелі проходять одна крізь одну.
+	A photo behind a mask goes into the file whole. Flatten it first if the hidden part is private.	Фото під маскою потрапляє у файл повністю. Якщо прихована частина приватна, спершу зведіть його.
+	Flatten the photo	Звести фото

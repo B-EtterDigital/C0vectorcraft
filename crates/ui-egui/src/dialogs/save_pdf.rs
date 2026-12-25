@@ -409,6 +409,7 @@ fn body(app: &mut VectorcraftApp, ui: &mut egui::Ui, d: &mut Dialog) -> bool {
             form::text_edit(ui, d, "name", 288.0);
         });
     } else {
+        crate::c0_masked_photos::note(app, ui);
         preset_rows(app, ui, d);
     }
     row_with(ui, tl!("Standard:"), TOP_LABEL_WIDTH, |ui| {

@@ -26,6 +26,7 @@ pub mod addons;
 pub mod background;
 mod brand;
 pub mod c0_host;
+pub(crate) mod c0_masked_photos;
 pub mod canvas;
 pub mod chrome;
 mod clipboard_probe;

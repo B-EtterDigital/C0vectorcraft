@@ -10058,3 +10058,5 @@ theme	Appearance	अपीयरेंस
 @msg	Other blanks not shown: {count}	दूसरे ब्लैंक नहीं दिखाए गए: {count}
 @msg	A joint does not close by {gap} pt.	एक जोड़ {gap} pt से बंद नहीं होता।
 @msg	Two panels pass through each other.	दो पैनल एक-दूसरे के आर-पार जाते हैं।
+	A photo behind a mask goes into the file whole. Flatten it first if the hidden part is private.	मास्क के पीछे की फ़ोटो पूरी की पूरी फ़ाइल में जाती है। छिपा हिस्सा निजी हो तो पहले उसे समतल करें।
+	Flatten the photo	फ़ोटो समतल करें

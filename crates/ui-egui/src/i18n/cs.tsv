@@ -10452,3 +10452,5 @@ breakText	Glyphs	Glyfy
 @msg	Other blanks not shown: {count}	Další přířezy nejsou zobrazeny: {count}
 @msg	A joint does not close by {gap} pt.	Spoj se nezavírá o {gap} pt.
 @msg	Two panels pass through each other.	Dva panely procházejí jeden druhým.
+	A photo behind a mask goes into the file whole. Flatten it first if the hidden part is private.	Fotka za maskou se do souboru uloží celá. Je-li skrytá část soukromá, nejdřív ji slučte.
+	Flatten the photo	Sloučit fotku

@@ -335,7 +335,8 @@ pub(super) fn png_8_bit(bytes: &[u8]) -> Option<Vec<u8>> {
     Some(png)
 }
 
-/// Image `blob` as it is: PNG, JPEG, GIF and WebP through the PDF writer (JPEG data unchanged),
+/// Image `blob` as it is: PNG, JPEG, GIF and WebP through the PDF writer (a JPEG's picture
+/// unchanged, without what its camera wrote beside it: [`crate::images::jpeg_data`]),
 /// other formats (a TIFF) decoded with their 16-bit samples and, when `profiles` keeps it (not in
 /// PDF/X-1a), the ICC profile they carry ([`crate::images::decoded_image`]). When `profiles`
 /// doesn't keep it, an image that carries a gray or RGB profile is written without it, and so is
@@ -374,7 +375,7 @@ pub(super) fn embed(blob: &vectorcraft_doc::ImageBlob, interpolate: bool, sixtee
         _ if strip => None,
         "image/png" if !sixteen_bit && png_16_bit(&bytes) => png_8_bit(&bytes).and_then(|png| Image::from_png(png.into(), interpolate).ok()),
         "image/png" => Image::from_png(bytes.clone().into(), interpolate).ok(),
-        "image/jpeg" | "image/jpg" => Image::from_jpeg(bytes.clone().into(), interpolate).ok(),
+        "image/jpeg" | "image/jpg" => crate::images::jpeg_data(&bytes, false).and_then(|data| Image::from_jpeg(data.into(), interpolate).ok()),
         "image/gif" => Image::from_gif(bytes.clone().into(), interpolate).ok(),
         "image/webp" => Image::from_webp(bytes.clone().into(), interpolate).ok(),
         _ => None,

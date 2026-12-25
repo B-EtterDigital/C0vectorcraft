@@ -8304,3 +8304,5 @@ breakText	Glyphs	Glyph
 	Round Flow	Nét tròn
 	Chisel Flow	Nét vát
 @msg	text.{key} `{v}`: use "{_1}" or "{_2}"	text.{key} `{v}`: hãy dùng "{_1}" hoặc "{_2}"
+	A photo behind a mask goes into the file whole. Flatten it first if the hidden part is private.	Ảnh nằm sau mặt nạ được đưa nguyên vẹn vào tệp. Hãy làm phẳng trước nếu phần bị ẩn là riêng tư.
+	Flatten the photo	Làm phẳng ảnh

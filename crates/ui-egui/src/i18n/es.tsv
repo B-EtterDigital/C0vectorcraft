@@ -10379,3 +10379,5 @@ breakText	Glyphs	Glifos
 	Round Flow	Flujo redondo
 	Chisel Flow	Flujo biselado
 @msg	text.{key} `{v}`: use "{_1}" or "{_2}"	text.{key} `{v}`: use "{_1}" o "{_2}"
+	A photo behind a mask goes into the file whole. Flatten it first if the hidden part is private.	Una foto detrás de una máscara se guarda entera en el archivo. Acóplala antes si la parte oculta es privada.
+	Flatten the photo	Acoplar la foto

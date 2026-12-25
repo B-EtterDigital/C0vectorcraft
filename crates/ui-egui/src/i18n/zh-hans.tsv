@@ -10300,3 +10300,5 @@ breakText	Glyphs	字形
 	Pulse Stroke	脉动笔触
 	Round Flow	圆头流线
 	Chisel Flow	斜头流线
+	A photo behind a mask goes into the file whole. Flatten it first if the hidden part is private.	蒙版后面的照片会完整地保存到文件中。如果被遮住的部分是私密内容，请先拼合。
+	Flatten the photo	拼合照片

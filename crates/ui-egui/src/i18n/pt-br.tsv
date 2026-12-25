@@ -10524,3 +10524,5 @@ swatch	Yellow Green	Verde-amarelado
 @msg	Other blanks not shown: {count}	Outras planificações não exibidas: {count}
 @msg	A joint does not close by {gap} pt.	Uma junção não fecha por {gap} pt.
 @msg	Two panels pass through each other.	Dois painéis se atravessam.
+	A photo behind a mask goes into the file whole. Flatten it first if the hidden part is private.	Uma foto atrás de uma máscara vai inteira para o arquivo. Achate-a antes se a parte oculta for privada.
+	Flatten the photo	Achatar a foto

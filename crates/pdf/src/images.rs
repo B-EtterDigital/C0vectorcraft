@@ -381,10 +381,13 @@ impl<'a> CmykTag<'a> {
     }
 }
 
-/// JPEG `bytes` as they are embedded: without their `ICC_PROFILE` segments with `remove`
-/// ([`vectorcraft_doc::cmyk::jpeg_without_icc`]). `None` when those can't be taken out.
+/// JPEG `bytes` as they are embedded: their picture and colour profile, without the place, names
+/// and small picture a camera stores with them ([`vectorcraft_doc::photo::jpeg_picture_only`]), and
+/// without their `ICC_PROFILE` segments with `remove` ([`vectorcraft_doc::cmyk::jpeg_without_icc`]).
+/// `None` when those can't be taken out.
 pub(crate) fn jpeg_data(bytes: &[u8], remove: bool) -> Option<Vec<u8>> {
-    if remove { vectorcraft_doc::cmyk::jpeg_without_icc(bytes) } else { Some(bytes.to_vec()) }
+    let jpeg = vectorcraft_doc::photo::jpeg_picture_only(bytes)?;
+    if remove { vectorcraft_doc::cmyk::jpeg_without_icc(&jpeg) } else { Some(jpeg) }
 }
 
 /// The ICC profile image `bytes` carries ([`source_icc`]), when it is a well-formed profile of

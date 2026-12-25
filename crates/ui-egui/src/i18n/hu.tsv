@@ -10440,3 +10440,5 @@ breakText	Glyphs	Glifák
 @msg	Other blanks not shown: {count}	További kiterítékek nincsenek megjelenítve: {count}
 @msg	A joint does not close by {gap} pt.	Egy illesztés {gap} pt-tal nem záródik.
 @msg	Two panels pass through each other.	Két panel áthatol egymáson.
+	A photo behind a mask goes into the file whole. Flatten it first if the hidden part is private.	A maszk mögötti fotó teljes egészében bekerül a fájlba. Ha a rejtett rész bizalmas, előbb lapítsd egybe.
+	Flatten the photo	Fotó egybelapítása
